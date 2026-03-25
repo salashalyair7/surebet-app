@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Surebet PRO</title>
+<style>
+body{font-family:Arial;background:#0b1a33;color:#fff;padding:15px}
+input{width:100%;padding:10px;margin:5px 0;background:#13284d;border:none;color:#fff;border-radius:10px}
+button{width:100%;padding:12px;margin-top:10px;background:#3ddc97;border:none;border-radius:10px;font-weight:bold}
+.result{margin-top:15px;padding:10px;background:#13284d;border-radius:10px;white-space:pre-line}
+</style>
+</head>
+<body>
+
+<h2>Bot Surebet PRO 🔥</h2>
+
+<label>Total dinero</label>
+<input id="bank" type="number" placeholder="100000">
+
+<h3>Resultado 1</h3>
+<input id="casa1_1" placeholder="Casa (ej: BetPlay)">
+<input id="cuota1_1" type="number" placeholder="Cuota">
+
+<input id="casa2_1" placeholder="Casa (ej: Rushbet)">
+<input id="cuota2_1" type="number" placeholder="Cuota">
+
+<input id="casa3_1" placeholder="Casa (ej: Wplay)">
+<input id="cuota3_1" type="number" placeholder="Cuota">
+
+<h3>Resultado 2</h3>
+<input id="casa1_2" placeholder="Casa">
+<input id="cuota1_2" type="number" placeholder="Cuota">
+
+<input id="casa2_2" placeholder="Casa">
+<input id="cuota2_2" type="number" placeholder="Cuota">
+
+<input id="casa3_2" placeholder="Casa">
+<input id="cuota3_2" type="number" placeholder="Cuota">
+
+<button onclick="calcular()">Analizar</button>
+
+<div id="res" class="result"></div>
+
+<script>
+function mejor(c1,c2,c3,n1,n2,n3){
+ let max = Math.max(c1,c2,c3);
+ if(max==c1)return [max,n1];
+ if(max==c2)return [max,n2];
+ return [max,n3];
+}
+
+function calcular(){
+ let bank = parseFloat(document.getElementById('bank').value);
+
+ let c1_1=parseFloat(cuota1_1.value||0);
+ let c2_1=parseFloat(cuota2_1.value||0);
+ let c3_1=parseFloat(cuota3_1.value||0);
+
+ let c1_2=parseFloat(cuota1_2.value||0);
+ let c2_2=parseFloat(cuota2_2.value||0);
+ let c3_2=parseFloat(cuota3_2.value||0);
+
+ let casa1_1n=casa1_1.value;
+ let casa2_1n=casa2_1.value;
+ let casa3_1n=casa3_1.value;
+
+ let casa1_2n=casa1_2.value;
+ let casa2_2n=casa2_2.value;
+ let casa3_2n=casa3_2.value;
+
+ let [best1, casaBest1]=mejor(c1_1,c2_1,c3_1,casa1_1n,casa2_1n,casa3_1n);
+ let [best2, casaBest2]=mejor(c1_2,c2_2,c3_2,casa1_2n,casa2_2n,casa3_2n);
+
+ if(!bank || best1<=1 || best2<=1){
+   document.getElementById('res').innerText='Pon el monto y las cuotas bien.';
+   return;
+ }
+
+ let inv1=1/best1;
+ let inv2=1/best2;
+ let total=inv1+inv2;
+
+ let res="";
+
+ if(total<1){
+ let ap1=bank*inv1/total;
+ let ap2=bank*inv2/total;
+ let ganancia=(Math.min(ap1*best1,ap2*best2)-bank);
+
+ res+=`✅ SUREBET\n`;
+ res+=`Apostar ${ap1.toFixed(0)} en ${casaBest1} (cuota ${best1})\n`;
+ res+=`Apostar ${ap2.toFixed(0)} en ${casaBest2} (cuota ${best2})\n`;
+ res+=`Ganancia: ${ganancia.toFixed(0)}`;
+ }else{
+ res="❌ No hay surebet";
+ }
+
+ document.getElementById('res').innerText=res;
+}
+</script>
+
+</body>
+</html>
